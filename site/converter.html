@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert</title>
+    <style>
+        *{
+            margin: 5px;
+            padding: 5px;
+        }
+        body{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+        .menu{
+            list-style-type: none;
+            display: flex;
+            align-items: baseline;
+            cursor: pointer;
+            padding: 15px;
+        }
+        .main{
+            background-color: rgb(168, 168, 168);
+        }
+        .span{
+            display: inline-block;
+            width: 75px;
+            text-align: right;
+        }
+        .span1{
+            display: inline-block;
+            width: 75px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+        <header>
+            <h1>Converter</h1>
+            <menu class="menu">
+                <li id="bills">Bills</li>
+                <li id="degree">Degrees</li>
+                <li id="length">Length</li>
+            </menu>
+        </header>
+        <main id="content">
+            <!-- <span>Grn</span>
+            <input type="number">
+            <input type="number">
+            <span>Dollar</span> -->
+        </main>
+
+    <script>
+        let bilBtn = document.querySelector("#bills");
+        let degBtn = document.querySelector("#degree");
+        let lenBtn = document.querySelector("#length");
+        bilBtn.addEventListener("click", billsConvert);
+        degBtn.addEventListener("click", degreeConvert);
+        lenBtn.addEventListener("click", lengthConvert);
+
+        function billsConvert(){
+            document.querySelector("#content").innerHTML = "";
+            let span = document.createElement("span");
+            let input = document.createElement("input");
+            let input1 = document.createElement("input");
+            let span1 = document.createElement("span");
+            span.classList.add("span");
+            span1.classList.add("span1");
+            input.type = "number";
+            input1.type = "number";
+            input.addEventListener("input", ()=>{
+                let value = Number(input.value);
+                input1.value = Converter.grnDoll(value);
+            });
+            span.textContent = "gryvna";
+            span1.textContent = "dollar";
+            document.querySelector('#content').append(span, input, input1, span1);
+        }
+
+        function degreeConvert(){
+            document.querySelector("#content").innerHTML = "";
+            let span = document.createElement("span");
+            let input = document.createElement("input");
+            let input1 = document.createElement("input");
+            let span1 = document.createElement("span");
+            input.addEventListener("input", ()=>{
+                let value = Number(input.value);
+                input1.value = Converter.celFahr(value);
+            });
+            span.classList.add("span");
+            span1.classList.add("span1");
+            span.textContent = "celcius";
+            span1.textContent = "fahrenheit";
+            document.querySelector('#content').append(span, input, input1, span1);
+        }
+
+        function lengthConvert(){
+            document.querySelector("#content").innerHTML = "";
+            let span = document.createElement("span");
+            let input = document.createElement("input");
+            let input1 = document.createElement("input");
+            let span1 = document.createElement("span");
+            input.addEventListener("input", ()=>{
+                let value = Number(input.value);
+                input1.value = Converter.kmMile(value);
+            });
+            span.classList.add("span");
+            span1.classList.add("span1");
+            span.textContent = "km";
+            span1.textContent = "miles";
+            document.querySelector('#content').append(span, input, input1, span1);
+        }
+
+        class Converter{
+            static exchangeRate = 45.38;
+            static celFahr(celc){
+                return celc * 1.8 + 32 //F = C * 1.8 + 32 
+            }
+            static kmMile(km){
+                return (km / 1.608).toFixed(3) //1km = 0.62mi
+            }
+            static grnDoll(grn){
+                return (grn / Converter.exchangeRate).toFixed(2)
+            }
+            // static fahrCel(fahr){
+            //     return `${}`
+            // }
+        }
+
+    </script>
+</body>
+</html>
