@@ -1,9 +1,12 @@
 let inputTask = document.querySelector("#inputTask");
-window.onload = ()=>{inputTask.focus()};
+window.onload = ()=>{
+    inputTask.focus();
+}
 let addBtn = document.querySelector("#addBtn");
 let listDiv = document.querySelector("#listDiv");
 let divDelete = document.querySelector('#divDelete');
 
+setTimeout(addTaskToStorage(),2000); // ПЕРЕВІРИТИ (130ряд), UNLOAD - користувач покидає сторінку
 
 function createNewTask(){
     let newLa = document.createElement("label");
@@ -35,6 +38,8 @@ function createNewTask(){
     newBtn.classList.add('btnIcon');
     newInput.type = "checkbox";
     newSn.append(inputTask.value);
+    localStorage.setItem(`${inputTask.value}`, 'Task');
+    
 
     newBtn.addEventListener("click", ()=>{
         if(!newSn.isContentEditable){
@@ -119,4 +124,10 @@ divDelete.addEventListener('dragover', (evt)=>{
 
 divDelete.addEventListener('drop', ()=>{
     document.querySelector('.selected').remove();
-})
+
+});
+
+function addTaskToStorage(){
+    let tasks = document.querySelectorAll(newSn);
+    localStorage.setItem('Tasks',JSON.stringify(tasks));
+}

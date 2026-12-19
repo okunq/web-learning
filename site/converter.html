@@ -34,9 +34,16 @@
             width: 75px;
             text-align: left;
         }
+        #back{
+            text-decoration: none;
+            color: black;
+            position: absolute;
+            left: 0px;
+        }
     </style>
 </head>
 <body>
+    <a href="site.html" id='back'>Back</a>
         <header>
             <h1>Converter</h1>
             <menu class="menu">
@@ -74,6 +81,10 @@
                 let value = Number(input.value);
                 input1.value = Converter.grnDoll(value);
             });
+            input1.addEventListener("input", ()=>{
+                let value = Number(input1.value);
+                input.value = Converter.dollGrn(value);
+            });
             span.textContent = "gryvna";
             span1.textContent = "dollar";
             document.querySelector('#content').append(span, input, input1, span1);
@@ -85,9 +96,15 @@
             let input = document.createElement("input");
             let input1 = document.createElement("input");
             let span1 = document.createElement("span");
+            input.type = "number";
+            input1.type = "number";
             input.addEventListener("input", ()=>{
                 let value = Number(input.value);
                 input1.value = Converter.celFahr(value);
+            });
+            input1.addEventListener("input", ()=>{
+                let value = Number(input1.value);
+                input.value = Converter.fahrCelc(value);
             });
             span.classList.add("span");
             span1.classList.add("span1");
@@ -102,9 +119,15 @@
             let input = document.createElement("input");
             let input1 = document.createElement("input");
             let span1 = document.createElement("span");
+            input.type = "number";
+            input1.type = "number";
             input.addEventListener("input", ()=>{
                 let value = Number(input.value);
                 input1.value = Converter.kmMile(value);
+            });
+            input1.addEventListener("input", ()=>{
+                let value = Number(input1.value);
+                input.value = Converter.mileKm(value);
             });
             span.classList.add("span");
             span1.classList.add("span1");
@@ -124,9 +147,15 @@
             static grnDoll(grn){
                 return (grn / Converter.exchangeRate).toFixed(2)
             }
-            // static fahrCel(fahr){
-            //     return `${}`
-            // }
+            static fahrCelc(fahr){
+                return (fahr-32) * 1.8 
+            }
+            static mileKm(mile){
+                return (mile * 1.608).toFixed(3) 
+            }
+            static dollGrn(doll){
+                return (doll * Converter.exchangeRate).toFixed(2)
+            }
         }
 
     </script>

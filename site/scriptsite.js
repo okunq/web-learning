@@ -1,3 +1,5 @@
+
+
 const accuracyGeo = {timeout: 15000,enableHighAccuracy: true};//15sec wait until timeout//high accuracy, slower but more accurate
 //maximumAge - чи можна взяти збережену браузером позицію, якщо вона не старша за стільки мілісекунд
 const storageL = localStorage;
@@ -17,7 +19,7 @@ function currentGeo(position){//об'єкт position
 
 function geoError(error){//об'єкт error
     switch(error.code){
-        case 1:
+        case 1:  
             console.log(`Error "PERMISSION_DENIED": Користувач заборонив доступ до геолокації`);
             break;
         case 2:
